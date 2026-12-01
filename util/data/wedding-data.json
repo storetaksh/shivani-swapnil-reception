@@ -1,0 +1,64 @@
+{
+    "eventType": "Reception Ceremony",
+    "couple": {
+        "groom": {
+            "name": "Swapnil Kumar",
+            "parents": {
+                "mother": "",
+                "father": ""
+            }
+        },
+        "bride": {
+            "name": "Shivani",
+            "parents": {
+                "mother": "",
+                "father": ""
+            }
+        },
+        "hashtag": ""
+    },
+    "wedding": {
+        "date": "2026-12-19T19:00:00",
+        "displayDate": "19.12.2026"
+    },
+    "person": {
+        "name": "Shivani & Swapnil"
+    },
+    "celebrations": [
+        {
+            "name": "Reception Ceremony",
+            "date": "December 19, 2026",
+            "time": "07:00 PM",
+            "venue": "Regalia Eden, Palam Village, Dwarka, New Delhi",
+            "googleMapsUrl": "https://maps.app.goo.gl/6sadSGF2MfAhPZjf8",
+            "showLocation": true,
+            "mapImage": "assets/images/map.jpeg",
+            "dressCode": "Occasion Ready",
+            "highlight": true
+        }
+    ],
+    "contact": {
+        "whatsapp": "919470019450",
+        "contacts": [
+            {
+                "name": "Upendra Kumar",
+                "phone": "7838129501"
+            },
+            {
+                "name": "Swapnil Kumar",
+                "phone": "9470019450"
+            }
+        ],
+        "instagram": ""
+    },
+    "messages": {
+        "inviteText": "With immense joy and heartfelt happiness, we request the honor of your presence at the Reception Ceremony of Shivani & Swapnil. We would be delighted to have you join us in celebrating this special occasion.",
+        "thankYou": "Thank you for being part of our celebration!",
+        "coupleQuote": ""
+    },
+    "music": {
+        "url": "assets/music/music.mp3",
+        "autoplay": true
+    },
+    "websiteUrl": "https://happybirthdaysatvika.netlify.app/"
+}
