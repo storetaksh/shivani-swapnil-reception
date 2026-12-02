@@ -28,24 +28,29 @@ export default function RSVPForm({ weddingData }: { weddingData: any }) {
       message = `Hi! Thank you so much for the invitation. Unfortunately, I won't be able to attend ${hostName}'s ${eventType}.\nWith best wishes,\n${name}`;
     }
 
-    const phoneNumber = weddingData?.contact?.whatsapp || "919470019450";
+    const phoneNumber = (weddingData?.contact?.whatsapp || "917838129501").replace(/\D/g, "");
     const encodedMessage = encodeURIComponent(message);
     const url = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     setWhatsappUrl(url);
-    setIsRedirecting(true);
     setCountdown(3);
+    setIsRedirecting(true);
   };
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (isRedirecting && countdown > 0) {
-      timer = setTimeout(() => {
-        setCountdown(prev => prev - 1);
-      }, 1000);
-    } else if (isRedirecting && countdown === 0) {
-      window.open(whatsappUrl, '_blank');
-      setIsRedirecting(false); // Reset after opening
-    }
+    if (!isRedirecting || !whatsappUrl) return;
+
+    const timer = setTimeout(() => {
+      if (countdown > 1) {
+        setCountdown((prev) => prev - 1);
+      } else {
+        const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+          window.location.assign(whatsappUrl);
+        }
+        setIsRedirecting(false);
+      }
+    }, 1000);
+
     return () => clearTimeout(timer);
   }, [isRedirecting, countdown, whatsappUrl]);
 
@@ -56,15 +61,15 @@ export default function RSVPForm({ weddingData }: { weddingData: any }) {
           <div className="w-10 h-10 rounded-full border-4 border-[#9c2b2e]/30 border-t-[#9c2b2e] animate-spin mb-4"></div>
           <h3 className="font-sans text-[#9c2b2e] text-lg font-bold mb-2 uppercase tracking-wider">Sending RSVP...</h3>
           <p className="font-sans text-[#9c2b2e]/80 text-xs mb-5">Redirecting to WhatsApp in <span className="font-bold text-[#9c2b2e] text-sm">{countdown}</span>...</p>
-          <button 
-            onClick={() => {
-              window.open(whatsappUrl, '_blank');
-              setIsRedirecting(false);
-            }}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsRedirecting(false)}
             className="px-5 py-2 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold bg-[#9c2b2e] text-[#F4EFE6] hover:bg-[#802225] transition-colors shadow-md"
           >
             Open WhatsApp Now
-          </button>
+          </a>
         </div>
       )}
 
